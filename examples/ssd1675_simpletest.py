@@ -8,15 +8,21 @@ Supported products:
     * https://www.adafruit.com/product/4195
 """
 
+import sys
 import time
 
 import board
 import displayio
+import supervisor
 from fourwire import FourWire
 
 import adafruit_ssd1675
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 epd_cs = board.D9
 epd_dc = board.D10
